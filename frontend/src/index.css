@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-ink-50 text-ink-900 font-sans antialiased;
+}
+
+/* Subtle grid background for the auth pages */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(34,44,68,0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34,44,68,0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-medium text-sm transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent-500 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-accent-500 text-white hover:bg-accent-600 shadow-soft;
+  }
+  .btn-ghost {
+    @apply btn bg-white/70 text-ink-800 hover:bg-white border border-ink-200;
+  }
+  .btn-danger {
+    @apply btn bg-red-500 text-white hover:bg-red-600;
+  }
+  .input {
+    @apply w-full px-3.5 py-2.5 rounded-lg border border-ink-200 bg-white text-ink-900 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-accent-500/30 focus:border-accent-500 transition;
+  }
+  .label {
+    @apply text-xs font-semibold uppercase tracking-wider text-ink-500 mb-1.5 block;
+  }
+  .card {
+    @apply bg-white rounded-2xl border border-ink-200 shadow-soft;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold uppercase tracking-wide;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cdd5e0; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #a4b0c2; }

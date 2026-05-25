@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Shield, Lock, KeyRound } from 'lucide-react';
 
 export default function AuthLayout({ title, subtitle, children, footer }) {
@@ -7,11 +8,19 @@ export default function AuthLayout({ title, subtitle, children, footer }) {
         {/* Left side: form */}
         <div className="flex items-center justify-center p-6 sm:p-10">
           <div className="w-full max-w-md">
-            <div className="flex items-center gap-2 mb-8">
-              <div className="w-9 h-9 rounded-xl bg-accent-500 grid place-items-center text-white">
-                <Shield className="w-5 h-5" />
+            <div className="flex items-center justify-between mb-8">
+              <div className="flex items-center gap-2">
+                <div className="w-9 h-9 rounded-xl bg-accent-500 grid place-items-center text-white">
+                  <Shield className="w-5 h-5" />
+                </div>
+                <span className="font-bold text-lg tracking-tight text-ink-900">ZeroVault</span>
               </div>
-              <span className="font-bold text-lg tracking-tight text-ink-900">ZeroVault</span>
+              <Link
+                to="/how-it-works"
+                className="text-xs font-medium text-ink-400 hover:text-accent-500 transition-colors"
+              >
+                How it works →
+              </Link>
             </div>
 
             <h1 className="text-3xl font-bold tracking-tight mb-2">{title}</h1>

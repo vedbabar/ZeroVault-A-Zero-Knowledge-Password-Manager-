@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Shield, Lock, KeyRound } from 'lucide-react';
+import { Shield, Lock, KeyRound, ShieldCheck, ArrowRight } from 'lucide-react';
 
 export default function AuthLayout({ title, subtitle, children, footer }) {
   return (
@@ -8,19 +8,11 @@ export default function AuthLayout({ title, subtitle, children, footer }) {
         {/* Left side: form */}
         <div className="flex items-center justify-center p-6 sm:p-10">
           <div className="w-full max-w-md">
-            <div className="flex items-center justify-between mb-8">
-              <div className="flex items-center gap-2">
-                <div className="w-9 h-9 rounded-xl bg-accent-500 grid place-items-center text-white">
-                  <Shield className="w-5 h-5" />
-                </div>
-                <span className="font-bold text-lg tracking-tight text-ink-900">ZeroVault</span>
+            <div className="flex items-center gap-2 mb-8">
+              <div className="w-9 h-9 rounded-xl bg-accent-500 grid place-items-center text-white">
+                <Shield className="w-5 h-5" />
               </div>
-              <Link
-                to="/how-it-works"
-                className="text-xs font-medium text-ink-400 hover:text-accent-500 transition-colors"
-              >
-                How it works →
-              </Link>
+              <span className="font-bold text-lg tracking-tight text-ink-900">ZeroVault</span>
             </div>
 
             <h1 className="text-3xl font-bold tracking-tight mb-2">{title}</h1>
@@ -29,6 +21,24 @@ export default function AuthLayout({ title, subtitle, children, footer }) {
             {children}
 
             {footer && <div className="mt-6 text-sm text-ink-500">{footer}</div>}
+
+            <Link
+              to="/how-it-works"
+              className="mt-8 group flex items-center gap-3 rounded-xl border border-ink-200 bg-white px-4 py-3.5 hover:border-accent-500/50 hover:shadow-soft transition-all"
+            >
+              <div className="w-10 h-10 rounded-lg bg-accent-500/10 grid place-items-center flex-shrink-0">
+                <ShieldCheck className="w-5 h-5 text-accent-500" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="text-sm font-semibold text-ink-900">
+                  Don't just trust us — see the proof
+                </div>
+                <div className="text-xs text-ink-500">
+                  Learn exactly how your passwords stay private
+                </div>
+              </div>
+              <ArrowRight className="w-4 h-4 text-ink-400 group-hover:text-accent-500 group-hover:translate-x-1 transition-all flex-shrink-0" />
+            </Link>
           </div>
         </div>
 

@@ -4,6 +4,7 @@ import Login from './pages/Login';
 import Signup from './pages/Signup';
 import Dashboard from './pages/Dashboard';
 import UnlockScreen from './pages/UnlockScreen';
+import HowItWorks from './pages/HowItWorks';
 import { Loader2 } from 'lucide-react';
 
 function ProtectedRoute({ children }) {
@@ -43,6 +44,7 @@ export default function App() {
           </ProtectedRoute>
         }
       />
+      <Route path="/how-it-works" element={<HowItWorks />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
